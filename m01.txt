@@ -1,0 +1,51 @@
+# Introduction to SAP
+## What is SAP and ERP?
+SAP is a German software company. Its business software is also commonly called "SAP".
+ERP (Enterprise Resource Planning) is one connected system that runs finance, purchasing, sales, production and HR. Data entered once is used by every department.
+```
+Purchase (MM) --> Goods receipt --> Invoice --> Payment (FI)
+Sales (SD)    --> Delivery      --> Billing --> Receipt (FI)
+```
+Example: when the warehouse receives goods, stock increases and an accounting entry is created automatically.
+## SAP ECC vs SAP S/4HANA
+| Topic | ECC | S/4HANA
+| Database | Several vendors | SAP HANA only
+| FI and CO data | Separate tables | Universal Journal (table ACDOCA)
+| Vendor and customer | FK01, FD01 and others | Business Partner (transaction BP)
+| Cost elements | Separate master data (KA01) | Part of the G/L account (FS00)
+| Asset Accounting | Classic or new | New Asset Accounting
+| Screens | Mainly SAP GUI | SAP Fiori and SAP GUI
+## Introduction to SAP FICO
+FI (Financial Accounting) produces records for external reporting: balance sheet, profit and loss, tax.
+CO (Controlling) helps managers inside the company: who spent money, on what, and what earns profit.
+FI areas: General Ledger, Accounts Payable, Accounts Receivable, Asset Accounting, Bank Accounting.
+## SAP navigation
+SAP GUI is the classic desktop program. You type a transaction code (T-code) in the command field.
+- /n followed by a code: leave the current screen and open that transaction.
+- /o followed by a code: open it in a new window.
+- F1 gives field help. F4 lists possible values. F3 goes back.
+SAP Fiori is the browser interface. You open tiles (apps) from the launchpad or search by app name. Which apps you see depends on your assigned roles.
+@practice
+Needs SAP access for steps 2 to 4. Step 1 can be done on paper.
+1. Draw the purchase-to-pay and order-to-cash flows for a furniture shop.
+2. SAP GUI: log on, type /nFS00, then press F1 on any field.
+3. SAP GUI: type /oFB03 and note that a second window opens.
+4. SAP Fiori: open the launchpad and search for "Journal".
+Expected result: you can explain each flow and move between screens without using menus.
+Assignment: write in your own words three differences between ECC and S/4HANA.
+@terms
+ERP: one integrated system for all business processes
+T-code: short code that opens a SAP GUI transaction
+Fiori: SAP's app-based web interface
+Client: highest level of data separation in a SAP system
+@mcq
+What does ERP stand for?|Enterprise Resource Planning|Electronic Record Processing|Enterprise Report Program|External Resource Pricing|ERP integrates the resources and processes of an enterprise.
+Which database does S/4HANA run on?|SAP HANA|Oracle only|Any relational database|MySQL|S/4HANA is built only for the HANA database.
+What is the Universal Journal table in S/4HANA?|ACDOCA|BKPF|SKA1|LFA1|ACDOCA holds FI, CO, asset and other line items together.
+Which command opens a transaction in a new window?|/o + T-code|/n + T-code|/x + T-code|/i + T-code|/o opens a new session. /n replaces the current one.
+Which key shows possible values for a field?|F4|F1|F3|F8|F4 is value help. F1 is field help.
+CO is mainly used for|Internal management reporting|Statutory tax filing|Payroll only|Warehouse picking|Controlling serves managers inside the company.
+In S/4HANA, vendors and customers are maintained through|Business Partner|Only FK01|Only FD01|Material master|Transaction BP is the central entry point.
+Which interface uses tiles in a browser?|SAP Fiori|SAP GUI|ABAP Editor|SAP Logon Pad|Fiori is the web-based app interface.
+Which is NOT a sub-area of FI?|Production planning|General Ledger|Accounts Payable|Asset Accounting|Production Planning (PP) is a separate module.
+A key benefit of ERP is|Data entered once is shared across departments|Each department keeps separate books|No master data is needed|Accounting is done only yearly|Integration avoids duplicate entry.

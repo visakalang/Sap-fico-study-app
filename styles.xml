@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">SAP FICO Learning Academy</string>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#5B2A9D</item>
+        <item name="android:colorAccent">#5B2A9D</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

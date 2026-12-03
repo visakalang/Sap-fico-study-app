@@ -1,0 +1,62 @@
+# Interview Preparation
+## Beginner questions
+Q: What is a company code?
+A: The smallest organisational unit with a complete set of books for external reporting.
+Q: Difference between FI and CO?
+A: FI serves legal and external reporting; CO serves internal management.
+Q: What is a reconciliation account?
+A: A G/L account updated automatically by subledger postings; no direct posting.
+Q: What are special periods?
+A: Extra periods used for year-end adjustments after the last normal period.
+Q: What is a chart of accounts?
+A: The list of G/L accounts used by company codes.
+## Intermediate questions
+Q: Distribution versus assessment?
+A: Distribution keeps the primary cost element; assessment uses a secondary one.
+Q: Partial versus residual payment?
+A: Partial leaves the invoice open with the payment linked; residual clears it and opens the balance as a new item.
+Q: Steps of F110?
+A: Parameters, proposal, proposal review, payment run, payment media.
+Q: What is GR/IR?
+A: A clearing account bridging goods receipt and invoice receipt.
+Q: Posting period variant versus fiscal year variant?
+A: One controls which periods are open; the other defines the periods.
+## Advanced questions
+Q: Main finance changes in S/4HANA?
+A: Universal Journal, Business Partner, cost elements as G/L accounts, New Asset Accounting, Margin Analysis, Fiori apps.
+Q: Why might F110 skip an invoice?
+A: Payment block, not yet due, missing payment method or bank details, bank determination or amount limits, debit balance. Read the proposal log.
+Q: What is document splitting?
+A: A New G/L function that splits line items by characteristics such as profit centre or segment so balance sheets can be drawn for them.
+Q: What are leading and non-leading ledgers?
+A: The leading ledger (usually 0L) follows the group accounting principle; others record another principle such as local GAAP.
+## Practical scenarios
+Q: A user cannot post: period not open. What do you do?
+A: Check posting date and fiscal variant, then OB52 for the variant and account type. Open only with authorised approval.
+Q: Vendor invoice was posted twice.
+A: Confirm with FBL1N, check payment status, reverse the duplicate (FB08, or MR8M for MIRO), and review the duplicate invoice check in the master data.
+Q: Depreciation did not calculate for an asset.
+A: Check capitalisation date, depreciation key, useful life, start date and the run log.
+Q: Expense posting asks for a cost centre.
+A: The account is a cost element. Enter a valid cost object or maintain a default in OKB9.
+## How to present yourself
+Be honest about your experience. Say what you studied and practised, and whether it was on a real system. Explain answers with a journal entry and one example. If you do not know, say how you would find out.
+@practice
+Can be done without SAP access.
+1. Answer five questions aloud each night and record yourself.
+2. Explain procure to pay in two minutes with entries.
+3. Troubleshoot one scenario step by step.
+Expected result: clear answers in under two minutes each.
+Assignment: write your honest 60-second introduction.
+@terms
+Document splitting: splitting lines for segment or profit centre balances
+Leading ledger: main ledger for group accounting
+MR8M: cancels a logistics invoice
+Scenario question: asks how you solve a business problem
+@mcq
+Which cancels a MIRO invoice?|MR8M|FB08 only|F-53|ABAVN|MR8M cancels logistics invoices.
+The leading ledger is usually named|0L|ZZ|V3|SA|0L is the standard leading ledger.
+Document splitting helps produce|Balance sheets by segment or profit centre|Bank files|Dunning letters|Asset numbers|It balances documents by those characteristics.
+First thing to check when F110 skips an item is the|Proposal log|Asset Explorer|Chart of depreciation|Cost centre hierarchy|The log states the reason.
+"Period not open" is checked in|OB52|FS00|FBMP|KE30|OB52 controls open periods.
+A good answer to an unknown question is to|Say so and explain how you would find out|Invent a T-code|Stay silent|Claim project experience|Honesty builds trust.

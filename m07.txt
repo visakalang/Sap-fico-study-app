@@ -1,0 +1,48 @@
+# Bank Accounting
+## Bank master data
+- Bank master: bank country, bank key (IFSC in India), name. T-codes FI01, FI02, FI03.
+- House bank: a bank the company uses, with account IDs linked to G/L accounts.
+ECC: FI12 maintains house banks and accounts. S/4HANA: house bank accounts are managed with the Fiori app "Manage Bank Accounts" (Cash Management scope depends on licence); house banks via FI12_HBANK or "Manage Banks".
+## Bank reconciliation
+Reconciliation explains differences between the company's books and the bank statement. Companies often use clearing accounts.
+```
+Cheque issued:  Dr Vendor           Cr Bank outgoing clearing
+Bank pays it:   Dr Bank outgoing clearing   Cr Bank main
+```
+Items left on the clearing account have not yet appeared at the bank. F-03 clears G/L open items. FF67 enters a statement manually.
+```
+Balance as per books                 90,000
+Add: cheques issued, not presented   10,000
+Less: deposits not yet credited       5,000
+Balance as per bank                  95,000
+```
+## Electronic bank statements
+The bank sends a file such as MT940 or CAMT.053.
+```
+Import (FF_5) --> Posting rules --> Auto clearing --> Rework (FEBAN)
+```
+OT83 is the usual configuration entry for electronic bank statements: transaction types, external codes and posting rules. Fiori: "Manage Bank Statements" and "Reprocess Bank Statement Items".
+@practice
+Steps 2 to 4 need SAP access and bank configuration. Import needs a test statement file.
+1. On paper: prepare the reconciliation statement above with your own figures.
+2. FI03 or FI12 (S/4HANA: Manage Banks): display a bank.
+3. FF67: enter a two-line manual statement.
+4. FEBAN or "Reprocess Bank Statement Items": review unmatched lines.
+Expected result: matched items clear and the clearing account holds only genuine pending items.
+Assignment: books 40,000, unpresented cheques 6,000, uncredited deposits 2,000. Bank balance? (44,000.)
+@terms
+House bank: company's own banking relationship
+Clearing account: temporary account until the bank confirms
+MT940: bank statement file format
+Posting rule: tells SAP which entry to make for a statement line
+@mcq
+Which T-code creates a bank master record?|FI01|FF67|F110|AS01|FI01 creates a bank key.
+FF67 is used for|Manual bank statement entry|Depreciation|Dunning|Asset creation|FF67 enters statements by hand.
+FF_5 is used to|Import electronic bank statements|Create vendors|Open periods|Allocate costs|It imports statement files.
+Rework of electronic statement items is done in|FEBAN|FS00|KS01|OB58|FEBAN is statement postprocessing.
+Which is a bank statement format?|MT940|ACDOCA|FLVN00|V3|MT940 is a SWIFT format.
+Cheques issued but not presented, starting from book balance, are|Added|Subtracted|Ignored|Doubled|The bank has not yet reduced its balance.
+Deposits not yet credited, starting from book balance, are|Subtracted|Added|Ignored|Posted to assets|The bank balance is still lower.
+Books 40,000, unpresented 6,000, uncredited 2,000. Bank balance is|44,000|36,000|48,000|32,000|40,000 + 6,000 - 2,000.
+A house bank is|A bank used by the company|A customer's home loan|A cost centre|A posting key|It is the company's bank in SAP.
+Open items on G/L clearing accounts can be cleared with|F-03|F150|AS03|KE51|F-03 is G/L clearing.

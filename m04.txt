@@ -1,0 +1,60 @@
+# Accounts Payable
+## Vendor master data
+ECC has general data, company code data (reconciliation account, payment terms, payment methods) and purchasing data.
+ECC T-codes: FK01 create (FI view), XK01 create centrally, MK01 purchasing view.
+S/4HANA: use transaction BP. Typical roles are FLVN00 (FI vendor) and FLVN01 (supplier, purchasing). Fiori: "Maintain Business Partner" or "Manage Supplier Line Items" for balances.
+## Invoice posting
+FB60 posts an invoice without a purchase order. MIRO posts a logistics invoice against a purchase order (MM).
+```
+Consulting bill 50,000
+Dr Consulting expense  50,000
+    Cr Vendor              50,000  (reconciliation: Trade payables)
+```
+```
+Purchase order flow
+Goods receipt (MIGO): Dr Stock        Cr GR/IR
+Invoice (MIRO):       Dr GR/IR        Cr Vendor
+```
+Taxes such as GST add input tax lines according to the tax code.
+Three-way match compares purchase order, goods receipt and invoice.
+## Payment processing
+F-53 posts a manual outgoing payment and clears the invoice.
+```
+Dr Vendor  50,000
+    Cr Bank    50,000
+```
+F-48 posts a down payment to a vendor using a special G/L indicator (commonly A). F-54 clears it. FBL1N shows vendor line items. In S/4HANA FBL1H or the Fiori app "Manage Supplier Line Items" can be used.
+Payment terms set due dates and discounts, for example 2% within 10 days, otherwise net 30.
+## Automatic payment program
+F110 pays many due invoices together.
+```
+Parameters --> Proposal --> Edit proposal --> Payment run --> Payment media
+```
+- Identify the run by run date and identification.
+- Parameters: company codes, payment methods, next posting date, vendor range.
+- Configuration is in FBZP: all company codes, paying company codes, payment methods, bank determination, house banks.
+- The proposal log explains why an item was not paid, such as a payment block or no valid payment method.
+Fiori: "Manage Automatic Payments".
+@practice
+Needs SAP access. F110 also needs FBZP configured.
+1. Create a vendor (S/4HANA: BP. ECC: FK01 or XK01). Expected: vendor number issued or accepted.
+2. FB60 (Fiori: "Create Incoming Invoices" or your release's supplier invoice app): invoice 50,000. Expected: open item in FBL1N.
+3. F-53: pay it. Expected: item shows as cleared.
+4. Post another invoice and run F110: parameters, proposal, review log, payment run.
+Assignment: invoice 1,00,000, terms 2% 10 days, paid on day 8. Amount paid? (98,000; discount 2,000.)
+@terms
+Payment run: batch payment by F110
+GR/IR: clearing account between goods receipt and invoice
+Payment block: flag that stops payment
+House bank: bank used by the company
+@mcq
+Which T-code posts a vendor invoice without a purchase order?|FB60|MIRO|F-53|FB70|FB60 is the FI vendor invoice.
+Which T-code is the automatic payment program?|F110|F150|AFAB|F-28|F110 runs automatic payments.
+A vendor invoice for expense is|Dr Expense, Cr Vendor|Dr Vendor, Cr Expense|Dr Bank, Cr Vendor|Dr Vendor, Cr Bank|The expense rises and a liability is created.
+A vendor payment is|Dr Vendor, Cr Bank|Dr Bank, Cr Vendor|Dr Expense, Cr Bank only|Dr Vendor, Cr Expense|The liability and bank both reduce.
+In S/4HANA a supplier is created with|BP|FK01 only|FD01|AS01|Business Partner replaces the old vendor transactions.
+MIRO is used for|Invoice verification against a purchase order|Customer billing|Depreciation|Dunning|It is the MM logistics invoice.
+Payment program configuration is maintained in|FBZP|OB52|FS00|OB58|FBZP groups all F110 settings.
+First processing step after entering F110 parameters is|Proposal run|Payment run|Printing cheques|Year-end close|The proposal is reviewed before payment.
+Three-way match compares|PO, goods receipt and invoice|Invoice, bank and asset|Budget, order and cost centre|Customer, vendor and bank|It verifies what was ordered, received and billed.
+2% discount on a 1,00,000 invoice paid in time gives payment of|98,000|1,02,000|1,00,000|80,000|Discount is 2,000.

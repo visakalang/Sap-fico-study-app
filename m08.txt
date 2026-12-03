@@ -1,0 +1,52 @@
+# Controlling (CO)
+## Introduction to CO
+CO answers: where did cost arise, why, and which activity makes profit? The controlling area is its main organisational unit. OKKP maintains it.
+## Cost elements
+- Primary cost elements: costs from outside, such as salary and rent. They match a P&L G/L account.
+- Secondary cost elements: used only inside CO for allocations and settlements.
+ECC: create with KA01 (primary) and KA06 (secondary). S/4HANA: both are G/L accounts created in FS00 with the matching account type.
+## Cost centre accounting
+A cost centre is a place where cost arises, such as HR or Maintenance. KS01 creates it; OKEON maintains the standard hierarchy.
+```
+Rent 90,000 shared by floor area
+Sales 50%     45,000
+HR 20%        18,000
+Factory 30%   27,000
+```
+Distribution (KSV5) keeps the original primary cost element. Assessment (KSU5) uses a secondary cost element. KSB1 shows actual line items. KP06 plans costs by cost element.
+## Profit centre accounting
+A profit centre is a part of the business judged on profit, such as a product line or region. KE51 creates one. In S/4HANA it is part of the Universal Journal, enabling profit centre reporting with financial data.
+## Internal orders
+Internal orders collect costs of a specific job, such as a trade fair. KO01 creates, KOB1 shows line items, KO88 settles the cost to a receiver such as a cost centre or asset.
+## Profitability analysis (CO-PA)
+CO-PA analyses margin by market segments: customer, product, region.
+- Costing-based CO-PA uses value fields.
+- Account-based CO-PA uses cost and revenue accounts. S/4HANA calls it Margin Analysis and SAP recommends it.
+```
+Revenue 10,00,000 - Cost of sales 6,00,000 = Gross margin 4,00,000
+```
+KE30 runs profitability reports.
+@practice
+Needs SAP access with an active controlling area.
+1. KS01: create a cost centre. Fiori: "Manage Cost Centers".
+2. FB50: post rent to it. KSB1: expected line item shown.
+3. KO01: create an order for a trade fair, post cost to it, check with KOB1.
+4. Maintain a settlement rule and run KO88 in test mode.
+5. KE51: create a profit centre. Fiori: "Manage Profit Centers".
+Assignment: allocate 1,20,000 electricity in ratio 3:2:1. (60,000, 40,000, 20,000.)
+@terms
+Controlling area: organisational unit of CO
+Assessment: allocation using a secondary cost element
+Settlement: moving collected cost to a receiver
+Margin Analysis: account-based profitability analysis in S/4HANA
+@mcq
+Which T-code creates a cost centre?|KS01|KE51|KO01|KA01|KS01 creates cost centres.
+Which T-code creates a profit centre?|KE51|KS01|KE30|KO88|KE51 creates profit centres.
+Which T-code settles an internal order?|KO88|KO01|KSU5|KSB1|KO88 is individual settlement.
+Assessment uses|A secondary cost element|Only the original primary cost element|A vendor account|A posting period|Distribution keeps the primary element.
+In S/4HANA cost elements are created in|FS00|KA01|KS01|OKKP|They are G/L accounts.
+Salary expense is a|Primary cost element|Secondary cost element|Profit centre|Reconciliation account|It arises from external accounting.
+CO-PA analyses profit by|Market segments|Bank keys|Dunning levels|Posting keys|Such as product and customer.
+S/4HANA's name for account-based CO-PA is|Margin Analysis|Asset Explorer|Cash Journal|Credit Management|SAP uses the name Margin Analysis.
+Internal orders are best for|Collecting costs of a specific job or event|Legal company setup|Vendor payment|Bank keys|They track a defined activity.
+1,20,000 allocated 3:2:1 gives the largest share as|60,000|40,000|36,000|80,000|3/6 of 1,20,000.

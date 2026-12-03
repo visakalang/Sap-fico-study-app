@@ -1,0 +1,65 @@
+# Financial Accounting Basics and Organisation
+## Accounting rules you need first
+Every transaction has equal debits and credits.
+| Account type | Increases with | Examples
+| Asset | Debit | Bank, machinery, customer dues
+| Expense | Debit | Rent, salary
+| Liability | Credit | Vendor dues, loans
+| Equity | Credit | Share capital
+| Income | Credit | Sales
+```
+Owner invests 5,00,000 in the business
+Dr Bank            5,00,000
+    Cr Share capital     5,00,000
+```
+## Organisational structure, company and company code
+```
+Client
+ +-- Company (consolidation unit)
+      +-- Company code (legal books)
+            +-- Business area / segment (optional reporting)
+Controlling area --> contains one or more company codes
+```
+Company code is the smallest unit for which a complete set of accounts for external reporting is prepared. It has a 4-character key and a currency.
+Company has a key of up to 6 characters and groups company codes for consolidation.
+Configuration: OX15 defines a company, OX02 a company code, OX16 assigns company code to company.
+## Fiscal year variant
+A fiscal year variant defines posting periods. Normal periods are usually 12. Up to 4 special periods can be used for year-end adjustments.
+India commonly uses April to March: April is period 1 and March is period 12. SAP delivers variant V3 for April to March with 4 special periods.
+Configuration: OB29 defines the variant, OB37 assigns it to a company code.
+## Posting period variant
+It controls which periods are open for posting.
+- OBBO: define the variant. OBBP: assign it to company codes.
+- OB52: open and close periods, by account type (+ all, A assets, D customers, K vendors, M materials, S G/L). The + entry must be maintained.
+Example: after closing April, only May stays open, so a back-dated April invoice is rejected.
+## Chart of accounts
+The chart of accounts is the list of G/L accounts used by one or more company codes.
+- Operating chart: used for daily posting.
+- Group chart: used for consolidation.
+- Country chart: meets local legal needs.
+Configuration: OB13 edits the chart list, OB62 assigns a company code to a chart, OBD4 defines account groups. Account groups control number ranges and fields.
+@practice
+Configuration needs a SAP training or sandbox system with customising rights. Never practise on a live system. These are SAP GUI customising steps; the same settings are reached through SPRO, not normal Fiori apps.
+1. On paper, design company ABC1, company code AB01, currency INR, April to March.
+2. OX15: create the company. OX02: copy or create the company code. OX16: assign them.
+3. OB37: assign fiscal year variant V3.
+4. OBBO and OBBP: create and assign a posting period variant.
+5. OB52: open the current period.
+Expected result: a posting dated in an open period is accepted and one in a closed period gives an error.
+Assignment: which period number is January under April to March? (Answer: 10.)
+@terms
+Company code: unit with its own legal financial statements
+Fiscal year variant: definition of accounting periods
+Posting period variant: control of open and closed periods
+Chart of accounts: list of G/L accounts
+@mcq
+The smallest unit with complete external financial statements is|Company code|Cost centre|Plant|Controlling area|Statutory books are kept per company code.
+How many special periods can a fiscal year variant have at most?|4|2|12|16|SAP allows up to 16 periods in total, usually 12 normal plus 4 special.
+Under April to March, January is period|10|1|9|11|April is 1, so December is 9 and January is 10.
+Which T-code opens and closes posting periods?|OB52|OB29|OX02|FS00|OB52 maintains open periods.
+Which account type code stands for vendors in OB52?|K|D|S|A|K is vendor, D is customer.
+Which T-code defines a fiscal year variant?|OB29|OB37|OB52|OB13|OB29 defines it and OB37 assigns it.
+An asset account normally increases with a|Debit|Credit|Reversal|Zero entry|Assets have a debit balance.
+Income accounts normally increase with a|Debit|Credit|Transfer|Clearing|Income has a credit balance.
+Account groups of G/L accounts control|Number range and field status|The company currency|The fiscal year|The SAP client|They define number intervals and which fields appear.
+A company code can be assigned to how many operating charts of accounts?|One|Two|Unlimited|None|Each company code uses exactly one operating chart.

@@ -1,0 +1,66 @@
+# General Ledger Accounting
+## G/L master data
+A G/L account has two layers.
+- Chart of accounts segment: number, name, account type, account group.
+- Company code segment: currency, tax category, field status group, open item management, reconciliation account type.
+Transaction FS00 maintains both. In S/4HANA the account type also says whether it is a balance sheet account, non-operating result, primary cost or secondary cost.
+Reconciliation accounts link subledgers (vendors, customers, assets) to the G/L. You cannot post to them manually.
+Open item management lets debits and credits be matched and cleared, for example a GR/IR account.
+## Document posting and journal entries
+Each posting creates a document with a header (date, type, company code) and at least two line items.
+| Document type | Meaning
+| SA | G/L document
+| KR | Vendor invoice
+| KZ | Vendor payment
+| DR | Customer invoice
+| DZ | Customer payment
+| AA | Asset posting
+Posting key 40 is G/L debit and 50 is G/L credit. 31 is vendor invoice, 25 vendor payment, 01 customer invoice, 15 incoming payment.
+T-codes: FB50 or F-02 post, FB03 display, FB02 change allowed fields, FB08 reverse.
+```
+Office rent paid by bank
+Dr Rent expense   25,000
+    Cr Bank           25,000
+```
+A posted document is not deleted. Mistakes are corrected by reversal or a new entry.
+## Trial balance
+A trial balance lists all account balances to confirm that total debits equal total credits.
+ECC and S/4HANA: S_ALR_87012277 shows G/L account balances. FAGLB03 shows one account balance (new G/L). FBL3N shows line items. S/4HANA has the Fiori app "Trial Balance".
+```
+Account         Debit      Credit
+Bank          4,75,000
+Rent            25,000
+Share capital            5,00,000
+Total         5,00,000   5,00,000
+```
+## Financial statements
+The balance sheet shows assets, liabilities and equity on a date. The profit and loss statement shows income and expenses for a period.
+Assets = Liabilities + Equity.
+A Financial Statement Version (FSV) arranges accounts into report lines. Configure it with OB58. Run statements with F.01. Fiori offers "Balance Sheet/Income Statement".
+Year end: FAGLGVTR carries forward G/L balances. Profit and loss balances go to the retained earnings account.
+@practice
+Needs SAP access with a company code and chart of accounts.
+1. SAP GUI FS00: display a bank account and a rent account. Fiori: "Manage G/L Account Master Data".
+2. SAP GUI FB50: debit rent 25,000, credit bank 25,000. Fiori: "Post General Journal Entries". Simulate before posting.
+3. FB03: display the document and note its number.
+4. FBL3N: check the line item on the rent account.
+5. FB08: reverse it, giving a reversal reason.
+6. F.01: run financial statements.
+Expected result: the document balances to zero and after reversal the rent balance returns to its old value.
+Assignment: journalise capital 2,00,000, furniture bought by bank 40,000 and salary paid 30,000. Check: bank balance is 1,30,000.
+@terms
+Reconciliation account: G/L account updated automatically from a subledger
+Open item: line waiting to be cleared
+FSV: layout of balance sheet and profit and loss
+Posting key: two digits controlling debit or credit and account type
+@mcq
+Which T-code maintains G/L accounts centrally?|FS00|FB50|F.01|FBL3N|FS00 maintains chart and company code segments.
+Posting key 40 means|G/L debit|G/L credit|Vendor invoice|Customer invoice|40 is debit and 50 is credit.
+Posting key 31 means|Vendor invoice|Vendor payment|Customer payment|G/L debit|31 credits the vendor for an invoice.
+How is a wrong posted document normally corrected?|Reversal|Deletion|Editing the amount|Restarting SAP|Posted amounts cannot be edited. FB08 reverses.
+Can you post manually to a reconciliation account?|No|Yes, always|Only at year end|Only with FB50|It is updated through the subledger.
+A trial balance checks that|Total debits equal total credits|Profit equals cash|All invoices are paid|Assets equal income|It proves arithmetical balance.
+Which T-code runs financial statements from an FSV?|F.01|FB08|OB52|FS00|F.01 is the financial statement report.
+Which document type is a vendor invoice?|KR|DR|SA|DZ|KR is vendor invoice.
+Which equation is correct?|Assets = Liabilities + Equity|Assets = Income - Equity|Liabilities = Assets + Equity|Equity = Assets + Liabilities|This is the balance sheet equation.
+Where do profit and loss balances go at year-end carry forward?|Retained earnings account|Bank account|Vendor account|Suspense in CO|P&L accounts start again at zero.

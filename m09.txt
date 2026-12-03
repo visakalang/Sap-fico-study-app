@@ -1,0 +1,50 @@
+# FI and CO Integration
+## Integration concepts
+When an FI entry uses a cost element account, SAP needs a CO account assignment such as a cost centre or order.
+```
+FB50: Dr Travel expense (cost centre HR1) 8,000
+      Cr Bank                             8,000
+FI: expense and bank updated
+CO: cost centre HR1 shows 8,000
+```
+ECC keeps FI and CO documents separately and may need reconciliation. S/4HANA stores them in the Universal Journal, so they stay in step.
+OKB9 sets default account assignments. Automatic account determination for materials is configured in OBYC; sales revenue accounts in VKOA.
+## Procure to pay scenario
+```
+PO: no accounting entry
+Goods receipt: Dr Stock 1,00,000     Cr GR/IR 1,00,000
+Invoice:       Dr GR/IR 1,00,000     Cr Vendor 1,00,000
+Payment:       Dr Vendor 1,00,000    Cr Bank 1,00,000
+```
+## Order to cash scenario
+```
+Sales order: no accounting entry
+Goods issue: Dr Cost of goods sold 60,000  Cr Stock 60,000
+Billing:     Dr Customer 90,000            Cr Revenue 90,000
+Receipt:     Dr Bank 90,000                Cr Customer 90,000
+```
+## Month-end closing
+Typical sequence: post accruals, run depreciation, foreign currency valuation (FAGL_FC_VAL), GR/IR review, CO allocations and settlements, close periods (OB52), then run statements.
+@practice
+Full flows need SAP access with MM, SD, FI and CO configured together, usually a training system.
+1. Write all entries for buying goods of 1,00,000 and selling part of them (cost 60,000) for 90,000.
+2. If you have access: ME21N, MIGO, MIRO, F-53 and review each accounting document.
+3. VA01, VL01N (post goods issue), VF01, F-28.
+Expected result: gross margin 30,000; GR/IR, vendor and customer net to zero after payments.
+Assignment: list your month-end checklist and say why depreciation comes before allocations.
+@terms
+Account assignment: CO object receiving the cost
+P2P: procure to pay
+O2C: order to cash
+Accrual: expense or income recorded before payment
+@mcq
+Which creates no accounting entry?|Purchase order|Goods receipt|Vendor invoice|Payment|An order is only a commitment.
+Goods receipt for stock typically posts|Dr Stock, Cr GR/IR|Dr Vendor, Cr Bank|Dr GR/IR, Cr Vendor|Dr Revenue, Cr Stock|Invoice later clears GR/IR.
+Goods issue to customer typically posts|Dr Cost of goods sold, Cr Stock|Dr Customer, Cr Revenue|Dr Bank, Cr Customer|Dr Stock, Cr Vendor|Stock leaves and becomes cost.
+Automatic account determination for materials is in|OBYC|VKOA|OB52|FBZP|OBYC covers MM-FI.
+Revenue account determination from SD is in|VKOA|OBYC|OKB9|FBMP|VKOA links SD billing to accounts.
+Default cost assignments can be set in|OKB9|OB29|FI01|AS01|OKB9 holds defaults.
+Foreign currency valuation T-code in new G/L is|FAGL_FC_VAL|F.01|AFAB|F150|It revalues foreign currency items.
+An expense posted to a cost element generally needs|A CO account assignment|A dunning level|A bank key|An asset class|Such as cost centre or order.
+Sales 90,000 and cost 60,000 give margin|30,000|1,50,000|60,000|90,000|90,000 - 60,000.
+S/4HANA stores FI and CO actual line items in|The Universal Journal|Two unconnected ledgers|The material master|Spool lists|ACDOCA is shared.

@@ -1,0 +1,57 @@
+# Asset Accounting
+## Asset master data
+Fixed assets are used for more than one year, such as machines and computers.
+- Chart of depreciation: country-level rules and depreciation areas (book, tax).
+- Asset class: groups assets and supplies account determination, number range and default values.
+AS01 creates, AS02 changes, AS03 displays an asset. AW01N is the Asset Explorer.
+S/4HANA uses New Asset Accounting. Planned and actual values are viewed in the Asset Explorer and in Fiori "Manage Fixed Assets".
+## Asset acquisition
+```
+Laptop bought on credit 60,000
+Dr Asset            60,000
+    Cr Vendor           60,000
+```
+F-90 posts acquisition with a vendor. ABZON posts acquisition with an automatic offsetting entry. With purchasing, MIGO or MIRO can capitalise the asset. Assets under construction collect costs and are later settled (AIAB, AIBU).
+## Depreciation
+Depreciation spreads cost over useful life.
+```
+Straight line: (Cost - Scrap value) / Life
+(60,000 - 0) / 3 years = 20,000 per year
+
+Dr Depreciation expense      20,000
+    Cr Accumulated depreciation  20,000
+```
+Written down value applies a rate to the remaining value: 40% on 60,000 is 24,000 in year one, then 40% of 36,000 = 14,400.
+AFAB runs depreciation (newer S/4HANA releases use AFABN). Always do a test run first.
+## Asset retirement
+ABAVN scraps an asset without revenue. F-92 sells with a customer. ABAON sells without a customer.
+```
+Sale: cost 60,000, depreciation 40,000, sold for 25,000
+Book value = 20,000, gain = 5,000
+```
+ABUMN transfers between assets. Year end: AJAB closes the year in ECC. In S/4HANA newer releases, year closing is handled by ledger-based functions such as FAA_CMP; check your release.
+@practice
+Needs SAP access with asset accounting configured.
+1. AS01: create a laptop asset in a suitable class.
+2. ABZON or F-90: acquire it for 60,000.
+3. AW01N: check planned depreciation. Expected: depends on useful life and start date.
+4. AFAB or AFABN: test run for the period.
+5. ABAVN: scrap a second test asset and review the document.
+Fiori: "Manage Fixed Assets" and the asset posting apps available to your role.
+Assignment: machine 1,20,000, scrap 20,000, life 5 years. Annual straight-line depreciation? (20,000.)
+@terms
+Asset class: template and grouping for assets
+Depreciation area: separate valuation view
+Capitalisation: recording cost as an asset
+Net book value: cost minus accumulated depreciation
+@mcq
+Which T-code creates an asset master?|AS01|AS03|AW01N|AFAB|AS01 creates.
+Asset Explorer is|AW01N|AS02|ABAVN|F-90|AW01N shows values and depreciation.
+Which T-code runs depreciation?|AFAB|F110|F150|KO88|AFAB (AFABN in newer releases).
+Account determination for an asset comes from the|Asset class|Cost centre|Posting key|Dunning level|The class links to G/L accounts.
+Cost 1,20,000, scrap 20,000, life 5 years. Yearly straight-line depreciation is|20,000|24,000|28,000|1,00,000|(1,20,000 - 20,000) / 5.
+The depreciation entry is|Dr Depreciation expense, Cr Accumulated depreciation|Dr Asset, Cr Bank|Dr Accumulated depreciation, Cr Expense|Dr Bank, Cr Asset|Expense rises and book value falls.
+Scrapping without revenue is posted with|ABAVN|F-92|ABZON|AS01|ABAVN is retirement by scrapping.
+Net book value is|Cost minus accumulated depreciation|Cost plus depreciation|Sale price|Scrap value only|It is the carrying amount.
+A chart of depreciation contains|Depreciation areas|Vendor groups|Dunning levels|Cost centres|Areas hold different valuations.
+Cost 60,000, accumulated depreciation 40,000, sale 25,000. Result is|Gain 5,000|Loss 15,000|Gain 25,000|Loss 5,000|25,000 less book value 20,000.

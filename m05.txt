@@ -1,0 +1,51 @@
+# Accounts Receivable
+## Customer master data
+ECC: FD01 creates the FI view, XD01 creates centrally, VD01 the sales view.
+S/4HANA: BP with roles FLCU00 (FI customer) and FLCU01 (customer, sales).
+Company code data holds the reconciliation account, payment terms and dunning procedure.
+## Customer invoices
+FB70 posts an FI invoice. In the sales process, billing in SD (VF01) creates the accounting document automatically.
+```
+Service billed 80,000
+Dr Customer        80,000  (reconciliation: Trade receivables)
+    Cr Service income  80,000
+```
+FB75 posts a customer credit memo. Output GST is added by tax code.
+## Incoming payments
+F-28 posts receipts and clears invoices.
+```
+Dr Bank      80,000
+    Cr Customer  80,000
+```
+Partial payment keeps the invoice open and records the payment against it. Residual payment clears the original and creates a new open item for the balance.
+FBL5N shows customer line items (S/4HANA also FBL5H or Fiori "Manage Customer Line Items"). F-29 posts a customer down payment.
+## Dunning process
+Dunning sends reminders for overdue items.
+```
+Set parameters --> Dunning proposal --> Edit --> Print or send
+```
+F150 runs dunning. FBMP defines dunning procedures: levels, intervals, charges and texts. The dunning level on the item and account is updated when notices are printed. A dunning block stops reminders.
+@practice
+Needs SAP access. Dunning needs a procedure assigned to the customer.
+1. Create a customer (S/4HANA: BP. ECC: XD01 or FD01).
+2. FB70 (Fiori: "Create Outgoing Invoices"): invoice 80,000 with a past due date.
+3. F150: create a proposal and check the log. Expected: the overdue item appears.
+4. F-28 (Fiori: "Post Incoming Payments"): receive 50,000 as partial payment.
+5. FBL5N: expected net balance 30,000.
+Assignment: explain how the open items differ if step 4 is a residual payment.
+@terms
+Receivable: money a customer owes
+Dunning: reminder process for overdue amounts
+Residual item: new open item for the unpaid balance
+Credit memo: document that reduces an invoice
+@mcq
+Which T-code posts an FI customer invoice?|FB70|FB60|F110|VF01 only|FB70 is the FI customer invoice.
+Which T-code posts an incoming payment?|F-28|F-53|F-48|FB60|F-28 records customer receipts.
+Dunning is run with|F150|F110|AFAB|KO88|F150 is the dunning run.
+A customer invoice is|Dr Customer, Cr Revenue|Dr Revenue, Cr Customer|Dr Bank, Cr Revenue only|Dr Customer, Cr Bank|A receivable and income arise.
+A residual payment|Clears the invoice and creates a new item for the balance|Leaves both original and payment open|Deletes the invoice|Reverses revenue|Only the remaining balance stays open.
+SD billing T-code is|VF01|MIRO|FB75|F-29|VF01 creates billing documents.
+Which T-code shows customer line items?|FBL5N|FBL1N|FBL3N|AW01N|5 is customers, 1 vendors, 3 G/L.
+FBMP is used to|Maintain dunning procedures|Pay vendors|Create assets|Open periods|It configures levels and texts.
+Which S/4HANA business partner role is for FI customer?|FLCU00|FLVN00|FLCU99|FLVN01|FLCU00 is the FI customer role.
+A customer credit memo in FI is posted with|FB75|FB70|FB65|F-53|FB75 is customer credit memo. FB65 is vendor credit memo.
